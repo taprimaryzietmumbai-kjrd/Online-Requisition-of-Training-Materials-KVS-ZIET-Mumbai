@@ -2,143 +2,283 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Requisition of Training Materials</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Materials – Required & Issued</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(135deg,#eaf6ff,#fff4e3,#edfbea);font-family:Arial,"Noto Sans",sans-serif;color:#172033;padding:18px}
-.wrap{max-width:920px;margin:auto;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 12px 40px rgba(11,45,92,.18)}
-header{background:linear-gradient(120deg,#073b78,#0b74b8 50%,#13a89e);color:#fff;padding:28px 30px;position:relative}
-header h1{margin:0 0 7px;font-size:27px;position:relative;z-index:1}
-header p{margin:4px 0;font-size:17px;position:relative;z-index:1}
-.form-title{margin-top:18px;font-size:24px;font-weight:800;color:#fff59d;position:relative;z-index:1}
-main{padding:28px}
-.section{background:linear-gradient(135deg,#f7fbff,#fff);border:1px solid #d7e7f5;border-radius:16px;padding:20px;margin-top:20px}
-h2{font-size:19px;color:#083b70;border-left:6px solid #f4a261;padding:9px 12px;margin:0 0 18px;background:#fff7ed;border-radius:0 9px 9px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{font-weight:700;color:#164e78}
-input,textarea{width:100%;margin-top:7px;padding:13px;border:2px solid #d7e3ee;border-radius:10px;font-size:16px;background:#fbfdff}
-input:focus,textarea:focus{outline:none;border-color:#159a9c;box-shadow:0 0 0 3px rgba(21,154,156,.12)}
-.required{color:#d62828}
-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px}
-th{background:linear-gradient(90deg,#08457e,#1177b7);color:#fff;padding:13px;text-align:left}
-td{border:1px solid #dce8f2;padding:10px;background:#fff}
-tr:nth-child(even) td{background:#f3f9fd}
-.qty{text-align:center;font-weight:700}
-canvas{width:100%;height:190px;border:2px dashed #48a9a6;border-radius:12px;background:#fff;touch-action:none}
-.note{font-size:13px;color:#65748b;margin-top:8px}
-.buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px}
-button{border:0;border-radius:10px;padding:13px 18px;font-weight:800;cursor:pointer;font-size:15px;box-shadow:0 3px 8px rgba(0,0,0,.10)}
-.primary{background:linear-gradient(90deg,#159957,#20b486);color:#fff}.blue{background:linear-gradient(90deg,#1261a0,#168bd0);color:#fff}.gray{background:#edf3f8;color:#174a70}
-#status{margin-top:14px;padding:12px;border-radius:10px;font-weight:700;display:none}
-.qrbox{margin-top:24px;padding:18px;background:linear-gradient(135deg,#fff8df,#eefcf8);border:1px solid #dce9df;border-radius:14px;text-align:center}
-.qrbox strong{color:#0b5c5c;font-size:17px}.qrbox img{width:180px;height:180px;max-width:70vw}.small{font-size:12px;color:#65748b}
-@media(max-width:650px){body{padding:0}.wrap{border-radius:0}.grid{grid-template-columns:1fr}main{padding:15px}.buttons button{width:100%}header{padding:24px 20px}}
-@media print{body{background:#fff;padding:0}.wrap{box-shadow:none}.buttons,#status,.qrbox{display:none}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,#e8f4ff,#fff8e8,#eefbea);
+    color:#17324d;padding:18px;
+  }
+  .wrap{max-width:900px;margin:auto}
+  .card{
+    background:#fff;border-radius:22px;overflow:hidden;
+    box-shadow:0 10px 35px rgba(0,0,0,.12);
+  }
+  .header{
+    padding:26px 22px;text-align:center;color:white;
+    background:linear-gradient(120deg,#1565c0,#7b1fa2,#00897b);
+  }
+  .header h1{margin:0;font-size:27px}
+  .header p{margin:8px 0 0;font-size:14px;opacity:.95}
+  .content{padding:22px}
+  .section-title{
+    font-size:18px;font-weight:700;margin:0 0 14px;
+    color:#1565c0;
+  }
+  table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;border:1px solid #d9e3ef}
+  th{background:#eaf2ff;color:#124b86;padding:13px 10px;font-size:14px}
+  td{padding:11px 10px;border-top:1px solid #e5ebf2}
+  td:first-child{font-weight:600}
+  input[type=number],input[type=text],input[type=date]{
+    width:100%;padding:11px;border:1px solid #cbd6e2;border-radius:9px;
+    font-size:16px;outline:none;
+  }
+  input:focus{border-color:#1976d2;box-shadow:0 0 0 3px #1976d21c}
+  .details{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px}
+  label{font-weight:700;font-size:14px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .signature-box{margin-top:22px}
+  .signature-area{
+    border:2px dashed #8aa6c1;border-radius:14px;background:#fafcff;
+    padding:10px;margin-top:8px;
+  }
+  canvas{width:100%;height:180px;display:block;background:white;border-radius:10px;touch-action:none;cursor:crosshair}
+  .sig-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+  button,.file-label{
+    border:0;border-radius:10px;padding:12px 18px;font-weight:700;
+    cursor:pointer;font-size:14px;
+  }
+  .clear{background:#eceff1;color:#263238}
+  .action-row{display:grid;grid-template-columns:220px 1fr;gap:10px;margin-top:22px}
+  .print-btn{background:#fff3e0;color:#e65100;border:2px solid #ffb74d;font-size:16px}
+  .submit{background:linear-gradient(120deg,#1565c0,#7b1fa2);color:#fff;width:100%;font-size:17px}
+
+  @media print{
+    body{background:#fff;padding:0}
+    .wrap{max-width:none}
+    .card{box-shadow:none;border-radius:0}
+    .header{background:#fff !important;color:#000 !important;border-bottom:2px solid #000}
+    .sig-buttons,.submit,.print-btn,.status,iframe,.note{display:none !important}
+    input{border:0 !important;box-shadow:none !important;background:transparent !important}
+    .content{padding:12px}
+    table{border:1px solid #000}
+    th,td{border-color:#000}
+    .signature-area{border:1px solid #000}
+    canvas{border:0}
+  }
+  @media(max-width:650px){.action-row{grid-template-columns:1fr}}
+  .file-label{background:#e8f5e9;color:#176b2b;display:inline-block}
+  #sigFile{display:none}
+  .note{font-size:12px;color:#607d8b;margin-top:8px}
+  .status{margin-top:14px;text-align:center;font-weight:700}
+  iframe{width:100%;height:230px;border:0;margin-top:15px;display:none}
+
+  @media print{
+    body{background:#fff;padding:0}
+    .wrap{max-width:none}
+    .card{box-shadow:none;border-radius:0}
+    .header{background:#fff !important;color:#000 !important;border-bottom:2px solid #000}
+    .sig-buttons,.submit,.print-btn,.status,iframe,.note{display:none !important}
+    input{border:0 !important;box-shadow:none !important;background:transparent !important}
+    .content{padding:12px}
+    table{border:1px solid #000}
+    th,td{border-color:#000}
+    .signature-area{border:1px solid #000}
+    canvas{border:0}
+  }
+  @media(max-width:650px){
+    .details{grid-template-columns:1fr}
+    th,td{font-size:13px;padding:9px 6px}
+    .header h1{font-size:22px}
+    .content{padding:15px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<h1>KVS Zonal Institute of Education and Training, Mumbai</h1>
-<p>के.वि.सं.आंचलिक शिक्षा एवं प्रशिक्षण संस्थान, मुंबई</p>
-<div class="form-title">Requisition of Training Materials</div>
-</header>
-<main>
+  <div class="card">
+    <div class="header">
+      <h1>Training Materials – Required & Issued</h1>
+      <p>Kendriya Vidyalaya Sangathan · ZIET Mumbai</p>
+    </div>
 
-<div class="section">
-<h2>Workshop Details / कार्यशाला विवरण</h2>
-<div class="grid">
-<label>Name of the Workshop <span class="required">*</span>
-<input id="workshop" placeholder="Enter workshop name"></label>
-<label>कार्यशाला का नाम <span class="required">*</span>
-<input id="workshopHindi" placeholder="कार्यशाला का नाम"></label>
-</div>
-</div>
+    <div class="content">
+      <form id="materialsForm"
+            method="POST"
+            target="submitFrame"
+            enctype="application/x-www-form-urlencoded">
 
-<div class="section">
-<h2>Requirements by the Coordinator (समन्वयक द्वारा आवश्यकताएँ)</h2>
-<table>
-<thead><tr><th>Materials Required</th><th>Numbers Required</th></tr></thead>
-<tbody>
-<tr><td>Jute Folder</td><td><input id="jute" class="qty" type="number" min="0" value="0"></td></tr>
-<tr><td>Writing Note Pads</td><td><input id="pads" class="qty" type="number" min="0" value="0"></td></tr>
-<tr><td>Ballpoint Pen</td><td><input id="pens" class="qty" type="number" min="0" value="0"></td></tr>
-<tr><td>Steel Water Bottle</td><td><input id="bottles" class="qty" type="number" min="0" value="0"></td></tr>
-<tr><td>Any Other Stationery (कोई अन्य स्टेशनरी)</td><td><input id="other" class="qty" type="number" min="0" value="0"></td></tr>
-</tbody></table>
-<label style="display:block;margin-top:15px">Details of Other Stationery
-<textarea id="otherDetails" rows="2" placeholder="Specify item(s), if any"></textarea></label>
-</div>
+        <div class="section-title">Training Materials</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Training Material</th>
+              <th>No. Required</th>
+              <th>No. Issued</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. Ball Point Pens</td><td><input name="pensRequired" type="number" min="0" step="1" value="0"></td><td><input name="pensIssued" type="number" min="0" step="1" value="0"></td></tr>
+            <tr><td>2. Writing Note Pads</td><td><input name="padsRequired" type="number" min="0" step="1" value="0"></td><td><input name="padsIssued" type="number" min="0" step="1" value="0"></td></tr>
+            <tr><td>3. Water Bottles</td><td><input name="bottlesRequired" type="number" min="0" step="1" value="0"></td><td><input name="bottlesIssued" type="number" min="0" step="1" value="0"></td></tr>
+            <tr><td>4. Jute Folders</td><td><input name="juteRequired" type="number" min="0" step="1" value="0"></td><td><input name="juteIssued" type="number" min="0" step="1" value="0"></td></tr>
+            <tr><td>5. Nameplate Stands</td><td><input name="nameplateRequired" type="number" min="0" step="1" value="0"></td><td><input name="nameplateIssued" type="number" min="0" step="1" value="0"></td></tr>
+          </tbody>
+        </table>
 
-<div class="section">
-<h2>Coordinator Details / समन्वयक विवरण</h2>
-<div class="grid">
-<label>Name of the Coordinator <span class="required">*</span>
-<input id="coordinatorName" placeholder="Enter coordinator name"></label>
-<label>Post of the Coordinator <span class="required">*</span>
-<input id="coordinatorPost" placeholder="Enter post/designation"></label>
-</div>
-</div>
+        <div class="details">
+          <div class="field">
+            <label>Name of Coordinator</label>
+            <input name="coordinator" type="text" required placeholder="Enter coordinator name">
+          </div>
+          <div class="field">
+            <label>Workshop Duration: From</label>
+            <input name="dateFrom" id="dateFrom" type="date" required>
+          </div>
+          <div class="field">
+            <label>Workshop Duration: To</label>
+            <input name="dateTo" id="dateTo" type="date" required>
+          </div>
+        </div>
 
-<div class="section">
-<h2>Signature of the Coordinator with Date</h2>
-<canvas id="signature" aria-label="Draw signature"></canvas>
-<div class="note">Draw your signature directly with your finger/stylus on mobile or tablet, or with a mouse on computer.</div>
-<div class="buttons" style="justify-content:flex-start">
-<button class="gray" type="button" onclick="clearSignature()">Clear Signature</button>
-</div>
-</div>
+        <div class="signature-box">
+          <div class="section-title">Coordinator's Signature</div>
+          <div class="signature-area">
+            <canvas id="signatureCanvas"></canvas>
+            <div class="sig-buttons">
+              <button type="button" class="clear" id="clearSig">Clear Signature</button>
+              <label class="file-label" for="sigFile">Upload Signature Image</label>
+              <input id="sigFile" type="file" accept="image/png,image/jpeg,image/webp">
+            </div>
+            <div class="note">Draw your signature on the screen, or upload a signature image. The signature will be included in the PDF and saved in Google Drive.</div>
+          </div>
+        </div>
 
-<div class="buttons">
-<button class="gray" type="button" onclick="window.print()">Print / Save PDF</button>
-<button class="blue" type="button" onclick="saveLocal()">Save Backup</button>
-<button class="primary" type="button" onclick="submitResponse()">☁ Submit Response</button>
-</div>
-<div id="status"></div>
+        <input type="hidden" name="signature" id="signatureData">
 
-<div class="qrbox">
-<strong>Participant QR Code</strong><br>
-<img id="qr" alt="QR code for this form">
-<div class="small">Scan this QR code to open the form on a mobile device.</div>
-</div>
+        <div class="action-row">
+          <button class="print-btn" type="button" id="printBtn">🖨️ Print Form</button>
+          <button class="submit" type="submit">📄 Submit & Automatically Generate PDF</button>
+        </div>
+        <div class="status" id="status"></div>
+      </form>
 
-</main></div>
+      <iframe name="submitFrame" id="submitFrame" title="Submission result"></iframe>
+    </div>
+  </div>
+</div>
 
 <script>
-const GOOGLE_SCRIPT_URL="https://script.google.com/macros/s/AKfycby9NzmCXXLLx13nkFrlDkseROJTFM6BSU6t_93Z8nJG2ojI-10zZsWOnve4LxiMITmnmQ/exec";
+  // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL HERE.
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbytWQj_ILNR-d7nTb8uljPU_f79c-5LiwsnKZDNWre8gI6VgN_oHLGKoc4QWyhhevvCLw/exec";
 
-const c=document.getElementById("signature"),ctx=c.getContext("2d");let drawing=false;
-function resizeCanvas(){const ratio=devicePixelRatio||1,r=c.getBoundingClientRect(),old=document.createElement("canvas");old.width=c.width;old.height=c.height;if(c.width)old.getContext("2d").drawImage(c,0,0);c.width=r.width*ratio;c.height=r.height*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);if(old.width)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,r.height);ctx.lineWidth=2.2;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#102a43"}
-function point(e){const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-c.addEventListener("pointerdown",e=>{e.preventDefault();drawing=true;let p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);c.setPointerCapture(e.pointerId)});
-c.addEventListener("pointermove",e=>{if(!drawing)return;e.preventDefault();let p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
-c.addEventListener("pointerup",()=>drawing=false);c.addEventListener("pointercancel",()=>drawing=false);window.addEventListener("resize",resizeCanvas);resizeCanvas();
-function clearSignature(){ctx.clearRect(0,0,c.width,c.height)}
-function collectData(){return{
- workshop:document.getElementById("workshop").value.trim(),
- workshopHindi:document.getElementById("workshopHindi").value.trim(),
- coordinatorName:document.getElementById("coordinatorName").value.trim(),
- coordinatorPost:document.getElementById("coordinatorPost").value.trim(),
- jute:Number(document.getElementById("jute").value)||0,
- pads:Number(document.getElementById("pads").value)||0,
- pens:Number(document.getElementById("pens").value)||0,
- bottles:Number(document.getElementById("bottles").value)||0,
- other:Number(document.getElementById("other").value)||0,
- otherDetails:document.getElementById("otherDetails").value.trim(),
- signature:c.toDataURL("image/png"),submittedAt:new Date().toISOString()
-}}
-function showStatus(msg,ok=true){const s=document.getElementById("status");s.style.display="block";s.style.background=ok?"#eaf7ed":"#fff0f0";s.style.color=ok?"#216e39":"#a61b1b";s.textContent=msg}
-async function submitResponse(){
- const data=collectData();
- if(!data.workshop){showStatus("Please enter the Name of the Workshop.",false);return}
- if(!data.workshopHindi){showStatus("Please enter the कार्यशाला का नाम.",false);return}
- if(!data.coordinatorName){showStatus("Please enter the Name of the Coordinator.",false);return}
- if(!data.coordinatorPost){showStatus("Please enter the Post of the Coordinator.",false);return}
- try{showStatus("Submitting response to the Master Register…");await fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});showStatus("✓ Response submitted successfully to the Master Google Sheet.")}catch(e){showStatus("Submission failed. Please check the internet connection or use Save Backup.",false)}
-}
-function saveLocal(){const data=collectData(),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="training-material-requirements.json";a.click();URL.revokeObjectURL(a.href);showStatus("✓ Backup saved to this device.")}
-function loadQR(){const url=window.location.href;if(url.startsWith("file:")){document.getElementById("qr").style.display="none";document.querySelector(".qrbox .small").textContent="After uploading this HTML form online, its public URL can be placed in the Google Sheet QR Code tab.";return}document.getElementById("qr").src="https://quickchart.io/qr?text="+encodeURIComponent(url)+"&size=300"}
-loadQR();
+  const form = document.getElementById("materialsForm");
+  const canvas = document.getElementById("signatureCanvas");
+  const ctx = canvas.getContext("2d");
+  const sigData = document.getElementById("signatureData");
+  const fileInput = document.getElementById("sigFile");
+  const status = document.getElementById("status");
+  const frame = document.getElementById("submitFrame");
+  let drawing = false;
+  let hasSignature = false;
+
+  function resizeCanvas(){
+    const ratio = Math.max(window.devicePixelRatio || 1, 1);
+    const rect = canvas.getBoundingClientRect();
+    const old = canvas.toDataURL();
+    canvas.width = Math.round(rect.width * ratio);
+    canvas.height = Math.round(rect.height * ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  function pos(e){
+    const r = canvas.getBoundingClientRect();
+    const p = e.touches ? e.touches[0] : e;
+    return {x:p.clientX-r.left,y:p.clientY-r.top};
+  }
+  function start(e){e.preventDefault();drawing=true;hasSignature=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)}
+  function move(e){if(!drawing)return;e.preventDefault();const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()}
+  function end(){drawing=false}
+  canvas.addEventListener("pointerdown",start);
+  canvas.addEventListener("pointermove",move);
+  canvas.addEventListener("pointerup",end);
+  canvas.addEventListener("pointerleave",end);
+
+  document.getElementById("clearSig").onclick=function(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    hasSignature=false;
+    sigData.value="";
+  };
+
+  fileInput.addEventListener("change",function(){
+    const file=this.files[0];
+    if(!file)return;
+    const reader=new FileReader();
+    reader.onload=function(e){
+      const img=new Image();
+      img.onload=function(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        const r=canvas.getBoundingClientRect();
+        const scale=Math.min(r.width/img.width,r.height/img.height);
+        const w=img.width*scale,h=img.height*scale;
+        ctx.drawImage(img,(r.width-w)/2,(r.height-h)/2,w,h);
+        hasSignature=true;
+      };
+      img.src=e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  form.addEventListener("submit",function(e){
+    if(APPS_SCRIPT_URL.indexOf("PASTE_YOUR")===0){
+      e.preventDefault();
+      alert("Please paste your deployed Google Apps Script Web App URL into the APPS_SCRIPT_URL variable in this HTML file.");
+      return;
+    }
+
+    if(!hasSignature){
+      e.preventDefault();
+      alert("Please draw or upload the Coordinator's signature.");
+      return;
+    }
+
+    sigData.value=canvas.toDataURL("image/png");
+    form.action=APPS_SCRIPT_URL;
+    status.textContent="Submitting… PDF will be generated automatically.";
+    frame.style.display="block";
+  });
+
+  document.getElementById("printBtn").addEventListener("click", function(){
+    // Keep the current signature and all entered values visible while printing.
+    window.print();
+  });
+
+  const today = new Date();
+  document.getElementById("dateFrom").valueAsDate = today;
+  document.getElementById("dateTo").valueAsDate = today;
+
+  document.getElementById("dateFrom").addEventListener("change", function(){
+    document.getElementById("dateTo").min = this.value;
+    if(document.getElementById("dateTo").value && document.getElementById("dateTo").value < this.value){
+      document.getElementById("dateTo").value = this.value;
+    }
+  });
+
+  form.addEventListener("submit", function(e){
+    const from = document.getElementById("dateFrom").value;
+    const to = document.getElementById("dateTo").value;
+    if(from && to && to < from){
+      e.preventDefault();
+      alert("Workshop Duration: To date cannot be earlier than the From date.");
+    }
+  });
 </script>
-</body></html>
+</body>
+</html>
