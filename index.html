@@ -105,6 +105,17 @@
     </div>
 
     <div class="content">
+      <div class="section-title">Participant-wise Material Issue Register</div>
+      <div class="field" style="margin-bottom:14px">
+        <label for="participantSheet">Participant List / Worksheet Tab</label>
+        <select id="participantSheet"><option value="">Loading participant worksheets…</option></select>
+        <div class="note">Select a worksheet to automatically load its participant names from the ZIET Mumbai participant Google Sheet.</div>
+      </div>
+      <div class="action-row" style="margin:0 0 22px">
+        <button class="print-btn" type="button" id="printParticipantRegister">🖨️ Print A4 Participant Issue List</button>
+        <div class="note" id="participantStatus" role="status">Connecting to participant list…</div>
+      </div>
+      <hr style="border:0;border-top:1px solid #d9e3ef;margin:18px 0">
       <form id="materialsForm"
             method="POST"
             target="submitFrame"
@@ -181,6 +192,88 @@
 <script>
   // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL HERE.
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbytWQj_ILNR-d7nTb8uljPU_f79c-5LiwsnKZDNWre8gI6VgN_oHLGKoc4QWyhhevvCLw/exec";
+
+  // Live participant worksheets are read from the same ZIET source sheet used by the Water Bottle app.
+  const PARTICIPANT_SOURCE_URL = "https://script.google.com/macros/s/AKfycbwFXeuNWWaXr6pjUxPC43lCQ6kUL91CPDtLvnyra3BkBMzcPQ7VHbxmRY7kArbLaa87/exec";
+  let participantSheets = {};
+  const participantSheetSelect = document.getElementById("participantSheet");
+  const participantStatus = document.getElementById("participantStatus");
+
+  async function loadParticipantWorksheets(){
+    participantSheetSelect.disabled = true;
+    participantStatus.textContent = "Loading worksheet tabs from the participant Google Sheet…";
+    try{
+      const response = await fetch(PARTICIPANT_SOURCE_URL,{
+        method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({action:"participantSheets",data:{}})
+      });
+      const result = await response.json();
+      if(!result.ok) throw new Error(result.error || "Could not read participant worksheets.");
+      participantSheets = {};
+      (result.sheets || []).forEach(sheet => participantSheets[sheet.name] = sheet.names || []);
+      participantSheetSelect.innerHTML = '<option value="">-- Select Participant Worksheet --</option>';
+      Object.keys(participantSheets).forEach(name => participantSheetSelect.add(new Option(name,name)));
+      participantSheetSelect.disabled = false;
+      participantStatus.textContent = Object.keys(participantSheets).length
+        ? "✓ Participant worksheets connected. Select a tab to prepare its A4 issue list."
+        : "No participant worksheets were found in the source spreadsheet.";
+    }catch(error){
+      participantSheetSelect.innerHTML = '<option value="">Participant list unavailable</option>';
+      participantStatus.textContent = "Could not load participant list: " + error.message;
+      console.error("Participant worksheet loading failed:",error);
+    }
+  }
+
+  function printParticipantIssueRegister(){
+    const tab = participantSheetSelect.value;
+    const names = participantSheets[tab] || [];
+    if(!tab || !names.length){
+      participantStatus.textContent = "Please select a worksheet containing participant names.";
+      return;
+    }
+    const esc = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const rows = names.map((name,index)=>'<tr><td class="serial">'+(index+1)+'</td><td>'+esc(name)+'</td><td></td><td></td><td></td><td></td></tr>').join("");
+    const win = window.open("","_blank");
+    if(!win){participantStatus.textContent="Please allow pop-ups to print or save the A4 register.";return;}
+    win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Material Issue Register - ${esc(tab)}</title>
+      <style>
+        @page{size:A4 landscape;margin:12mm}
+        *{box-sizing:border-box}
+        body{font-family:Arial,sans-serif;color:#111;margin:0;font-size:11px}
+        h1{text-align:center;font-size:17px;margin:0 0 4px}
+        h2{text-align:center;font-size:13px;margin:0 0 4px}
+        .sub{text-align:center;font-size:11px;margin:0 0 12px}
+        .meta{display:flex;justify-content:space-between;margin:8px 0 10px;font-size:10px}
+        table{width:100%;border-collapse:collapse;table-layout:fixed}
+        thead{display:table-header-group}tr{break-inside:avoid}
+        th,td{border:1px solid #222;padding:7px 5px;height:31px}
+        th{text-align:center;background:#eee;font-size:10px}
+        td.serial{text-align:center;width:6%}
+        th:nth-child(1){width:6%}th:nth-child(2){width:29%}
+        th:nth-child(n+3){width:16.25%}
+        .sign{margin-top:15px;display:flex;justify-content:space-between;font-size:10px}
+        @media screen{body{padding:18px;max-width:270mm;margin:auto}button{padding:9px 16px;margin-bottom:12px}}
+        @media print{button{display:none}}
+      </style></head><body>
+      <button onclick="window.print()">Print / Save as PDF</button>
+      <h1>KENDRIYA VIDYALAYA SANGATHAN</h1>
+      <h2>आंचलिक शिक्षा एवं प्रशिक्षण संस्थान, मुंबई · ZIET Mumbai</h2>
+      <div class="sub"><b>PARTICIPANT-WISE TRAINING MATERIAL ISSUE REGISTER</b></div>
+      <div class="meta"><span><b>Worksheet:</b> ${esc(tab)}</span><span><b>Total Participants:</b> ${names.length}</span><span><b>Date:</b> __________________</span></div>
+      <table><thead><tr><th>S. No.</th><th>Name of Participant</th><th>1. Writing Notepad Issued</th><th>2. Ball Point Pen Issued</th><th>3. Jute Folder Issued</th><th>4. Sign with Date</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="sign"><span>Issued by: __________________________</span><span>Verified by: __________________________</span></div>
+      <script>window.onload=()=>setTimeout(()=>window.print(),350);<\/script>
+      </body></html>`);
+    win.document.close();
+  }
+
+  participantSheetSelect.addEventListener("change",()=>{
+    const count=(participantSheets[participantSheetSelect.value]||[]).length;
+    participantStatus.textContent=count ? "✓ "+count+" participant names loaded. Ready to print." : "Select a worksheet tab to load participant names.";
+  });
+  document.getElementById("printParticipantRegister").addEventListener("click",printParticipantIssueRegister);
+  loadParticipantWorksheets();
 
   const form = document.getElementById("materialsForm");
   const canvas = document.getElementById("signatureCanvas");
