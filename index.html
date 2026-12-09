@@ -163,6 +163,9 @@
             <tr><td>3. Water Bottles</td><td><input name="bottlesRequired" type="number" min="0" step="1" value="0"></td><td><input name="bottlesIssued" class="issuedQty" type="number" min="0" step="1" value="0"></td><td><input name="bottlesUnitCost" class="unitCost" type="number" min="0" step="0.01" value="0" aria-label="Water bottle unit cost"></td><td><output class="rowCost" id="bottlesCost">₹0.00</output></td></tr>
             <tr><td>4. Jute Folders</td><td><input name="juteRequired" type="number" min="0" step="1" value="0"></td><td><input name="juteIssued" class="issuedQty" type="number" min="0" step="1" value="0"></td><td><input name="juteUnitCost" class="unitCost" type="number" min="0" step="0.01" value="0" aria-label="Jute folder unit cost"></td><td><output class="rowCost" id="juteCost">₹0.00</output></td></tr>
             <tr><td>5. Nameplate Stands</td><td><input name="nameplateRequired" type="number" min="0" step="1" value="0"></td><td><input name="nameplateIssued" class="issuedQty" type="number" min="0" step="1" value="0"></td><td><input name="nameplateUnitCost" class="unitCost" type="number" min="0" step="0.01" value="0" aria-label="Nameplate stand unit cost"></td><td><output class="rowCost" id="nameplateCost">₹0.00</output></td></tr>
+            <tr><td>6. A4 Paper Reams</td><td><input name="a4ReamsRequired" type="number" min="0" step="1" value="0"></td><td><input name="a4ReamsIssued" class="issuedQty" type="number" min="0" step="1" value="0"></td><td><input name="a4ReamsUnitCost" class="unitCost" type="number" min="0" step="0.01" value="0" aria-label="A4 paper ream unit cost"></td><td><output class="rowCost" id="a4ReamsCost">₹0.00</output></td></tr>
+            <tr><td>7. AA Batteries</td><td><input name="aaBatteriesRequired" type="number" min="0" step="1" value="0"></td><td><input name="aaBatteriesIssued" class="issuedQty" type="number" min="0" step="1" value="0"></td><td><input name="aaBatteriesUnitCost" class="unitCost" type="number" min="0" step="0.01" value="0" aria-label="AA battery unit cost"></td><td><output class="rowCost" id="aaBatteriesCost">₹0.00</output></td></tr>
+            <tr><td>8. AAA Batteries</td><td><input name="aaaBatteriesRequired" type="number" min="0" step="1" value="0"></td><td><input name="aaaBatteriesIssued" class="issuedQty" type="number" min="0" step="1" value="0"></td><td><input name="aaaBatteriesUnitCost" class="unitCost" type="number" min="0" step="0.01" value="0" aria-label="AAA battery unit cost"></td><td><output class="rowCost" id="aaaBatteriesCost">₹0.00</output></td></tr>
           </tbody>
         </table>
         <div class="details" style="margin-top:16px">
@@ -318,7 +321,10 @@
       ["padsIssued","padsUnitCost","padsCost"],
       ["bottlesIssued","bottlesUnitCost","bottlesCost"],
       ["juteIssued","juteUnitCost","juteCost"],
-      ["nameplateIssued","nameplateUnitCost","nameplateCost"]
+      ["nameplateIssued","nameplateUnitCost","nameplateCost"],
+      ["a4ReamsIssued","a4ReamsUnitCost","a4ReamsCost"],
+      ["aaBatteriesIssued","aaBatteriesUnitCost","aaBatteriesCost"],
+      ["aaaBatteriesIssued","aaaBatteriesUnitCost","aaaBatteriesCost"]
     ];
     let total = 0;
     let totalItemsIssued = 0;
