@@ -27,6 +27,19 @@
     font-size:18px;font-weight:700;margin:0 0 14px;
     color:#1565c0;
   }
+  .dashboard{margin:18px 0 22px;padding:18px;border:1px solid #dce7f3;border-radius:18px;background:linear-gradient(135deg,#f7fbff,#f8f5ff)}
+  .dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .dashboard-head h2{font-size:18px;margin:0;color:#173f68}
+  .dashboard-head span{font-size:12px;color:#607d8b}
+  .dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .metric-card{background:#fff;border:1px solid #e1eaf3;border-radius:14px;padding:14px;min-width:0;box-shadow:0 3px 12px rgba(23,50,77,.05)}
+  .metric-label{font-size:12px;color:#607d8b;font-weight:700;margin-bottom:8px}
+  .metric-value{font-size:clamp(18px,2.5vw,25px);font-weight:800;color:#174e83;overflow-wrap:anywhere}
+  .metric-card:nth-child(2) .metric-value{color:#00897b}
+  .metric-card:nth-child(3) .metric-value{color:#7b1fa2}
+  .metric-card:nth-child(4) .metric-value{color:#e65100}
+  @media(max-width:650px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard{padding:13px}}
+  @media print{.dashboard{break-inside:avoid;background:#fff;border:1px solid #999}.metric-card{box-shadow:none}}
   table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;border:1px solid #d9e3ef}
   th{background:#eaf2ff;color:#124b86;padding:13px 10px;font-size:14px}
   td{padding:11px 10px;border-top:1px solid #e5ebf2}
@@ -115,6 +128,18 @@
         <button class="print-btn" type="button" id="printParticipantRegister">🖨️ Print A4 Participant Issue List</button>
         <div class="note" id="participantStatus" role="status">Connecting to participant list…</div>
       </div>
+      <section class="dashboard" aria-label="Training materials cost dashboard">
+        <div class="dashboard-head">
+          <h2>Training Materials Dashboard</h2>
+          <span>Live summary · Updates automatically as quantities and rates change</span>
+        </div>
+        <div class="dashboard-grid">
+          <div class="metric-card"><div class="metric-label">PARTICIPANTS</div><div class="metric-value" id="dashParticipants">0</div></div>
+          <div class="metric-card"><div class="metric-label">TOTAL ITEMS ISSUED</div><div class="metric-value" id="dashItems">0</div></div>
+          <div class="metric-card"><div class="metric-label">TOTAL ISSUED COST</div><div class="metric-value" id="dashTotalCost">₹0.00</div></div>
+          <div class="metric-card"><div class="metric-label">COST PER HEAD</div><div class="metric-value" id="dashPerHead">₹0.00</div></div>
+        </div>
+      </section>
       <hr style="border:0;border-top:1px solid #d9e3ef;margin:18px 0">
       <form id="materialsForm"
             method="POST"
@@ -296,11 +321,13 @@
       ["nameplateIssued","nameplateUnitCost","nameplateCost"]
     ];
     let total = 0;
+    let totalItemsIssued = 0;
     rows.forEach(([qtyName,costName,outId])=>{
       const qty = Number(form.elements[qtyName]?.value || 0);
       const unit = Number(form.elements[costName]?.value || 0);
       const lineTotal = qty * unit;
       total += lineTotal;
+      totalItemsIssued += qty;
       document.getElementById(outId).textContent = money(lineTotal);
     });
     const participantCount = (participantSheets[participantSheetSelect.value] || []).length;
@@ -310,6 +337,10 @@
     document.getElementById("costParticipantCount").textContent = participantCount;
     document.getElementById("totalIssuedCostValue").value = total.toFixed(2);
     document.getElementById("perHeadCostValue").value = participantCount ? perHead.toFixed(2) : "0";
+    document.getElementById("dashParticipants").textContent = participantCount;
+    document.getElementById("dashItems").textContent = totalItemsIssued.toLocaleString("en-IN");
+    document.getElementById("dashTotalCost").textContent = money(total);
+    document.getElementById("dashPerHead").textContent = participantCount ? money(perHead) : "—";
   }
   document.querySelectorAll("#materialsForm .issuedQty, #materialsForm .unitCost").forEach(input=>{
     input.addEventListener("input",calculateMaterialCosts);
