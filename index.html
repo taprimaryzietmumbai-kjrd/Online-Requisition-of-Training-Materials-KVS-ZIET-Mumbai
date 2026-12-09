@@ -236,7 +236,7 @@
   const participantSheetSelect = document.getElementById("participantSheet");
   const participantStatus = document.getElementById("participantStatus");
 
-  async async function loadParticipantWorksheets(){
+  async function loadParticipantWorksheets(){
     participantSheetSelect.disabled = true;
     participantStatus.textContent = "Loading worksheet tabs from the participant Google Sheet…";
     try{
