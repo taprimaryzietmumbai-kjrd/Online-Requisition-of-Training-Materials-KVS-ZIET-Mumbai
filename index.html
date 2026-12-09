@@ -145,6 +145,7 @@
             method="POST"
             target="submitFrame"
             enctype="application/x-www-form-urlencoded">
+        <input type="hidden" name="participantCount" id="participantCount" value="0">
 
         <div class="section-title">Training Materials</div>
         <table>
@@ -337,6 +338,7 @@
       document.getElementById(outId).textContent = money(lineTotal);
     });
     const participantCount = (participantSheets[participantSheetSelect.value] || []).length;
+    document.getElementById("participantCount").value = participantCount;
     const perHead = participantCount ? total / participantCount : 0;
     document.getElementById("totalIssuedCost").textContent = money(total);
     document.getElementById("perHeadCost").textContent = participantCount ? money(perHead) : "Select participant worksheet";
