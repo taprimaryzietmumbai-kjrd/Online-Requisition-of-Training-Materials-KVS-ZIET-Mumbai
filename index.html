@@ -49,6 +49,11 @@
     font-size:16px;outline:none;
   }
   input:focus{border-color:#1976d2;box-shadow:0 0 0 3px #1976d21c}
+  .date-picker-row{display:flex;align-items:center;gap:7px;position:relative}
+  .date-picker-row>input[type=text]{flex:1;min-width:0}
+  .calendar-btn{flex:0 0 46px;padding:10px 8px;background:#eaf2ff;color:#174e83;border:1px solid #b8cce3;border-radius:9px;font-size:20px;line-height:1.2}
+  .calendar-btn:hover{background:#d9eaff}
+  .native-date-picker{position:absolute;right:48px;top:50%;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
   .details{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px}
   label{font-weight:700;font-size:14px}
   .field{display:flex;flex-direction:column;gap:7px}
@@ -191,11 +196,19 @@
           </div>
           <div class="field">
             <label>Workshop Duration: From (DD/MM/YYYY)</label>
-            <input name="dateFrom" id="dateFrom" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" maxlength="10" autocomplete="off" required>
+            <div class="date-picker-row">
+              <input name="dateFrom" id="dateFrom" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" maxlength="10" autocomplete="off" required>
+              <button type="button" class="calendar-btn" id="dateFromCalendarBtn" aria-label="Choose start date" title="Choose date">📅</button>
+              <input type="date" class="native-date-picker" id="dateFromNative" tabindex="-1" aria-hidden="true">
+            </div>
           </div>
           <div class="field">
             <label>Workshop Duration: To (DD/MM/YYYY)</label>
-            <input name="dateTo" id="dateTo" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" maxlength="10" autocomplete="off" required>
+            <div class="date-picker-row">
+              <input name="dateTo" id="dateTo" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" maxlength="10" autocomplete="off" required>
+              <button type="button" class="calendar-btn" id="dateToCalendarBtn" aria-label="Choose end date" title="Choose date">📅</button>
+              <input type="date" class="native-date-picker" id="dateToNative" tabindex="-1" aria-hidden="true">
+            </div>
           </div>
         </div>
 
@@ -469,6 +482,28 @@
     const mm = String(date.getMonth()+1).padStart(2,"0");
     return dd + "/" + mm + "/" + date.getFullYear();
   }
+  // Calendar buttons use the browser's native date picker while keeping DD/MM/YYYY visible.
+  function connectCalendar(textId){
+    const textInput=document.getElementById(textId);
+    const nativeInput=document.getElementById(textId+"Native");
+    const button=document.getElementById(textId+"CalendarBtn");
+    button.addEventListener("click",()=>{
+      const current=parseDayFirstDate(textInput.value);
+      if(current) nativeInput.value=current.getFullYear()+"-"+String(current.getMonth()+1).padStart(2,"0")+"-"+String(current.getDate()).padStart(2,"0");
+      if(typeof nativeInput.showPicker==="function") nativeInput.showPicker();
+      else { nativeInput.focus(); nativeInput.click(); }
+    });
+    nativeInput.addEventListener("change",()=>{
+      if(!nativeInput.value) return;
+      const parts=nativeInput.value.split("-");
+      textInput.value=parts[2]+"/"+parts[1]+"/"+parts[0];
+      textInput.setCustomValidity("");
+      textInput.dispatchEvent(new Event("input",{bubbles:true}));
+    });
+  }
+  connectCalendar("dateFrom");
+  connectCalendar("dateTo");
+
   const today = new Date();
   dateFromInput.value = formatDayFirstDate(today);
   dateToInput.value = formatDayFirstDate(today);
