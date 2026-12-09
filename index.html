@@ -236,7 +236,7 @@
   const participantSheetSelect = document.getElementById("participantSheet");
   const participantStatus = document.getElementById("participantStatus");
 
-  async function loadParticipantWorksheets(){
+  async async function loadParticipantWorksheets(){
     participantSheetSelect.disabled = true;
     participantStatus.textContent = "Loading worksheet tabs from the participant Google Sheet…";
     try{
@@ -457,7 +457,7 @@
   const dateToInput = document.getElementById("dateTo");
 
   function parseDayFirstDate(value){
-    const match = /^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/.exec((value || "").trim());
+    const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec((value || "").trim());
     if(!match) return null;
     const day = Number(match[1]), month = Number(match[2]), year = Number(match[3]);
     const date = new Date(year, month - 1, day);
