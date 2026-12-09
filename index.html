@@ -191,11 +191,11 @@
           </div>
           <div class="field">
             <label>Workshop Duration: From</label>
-            <input name="dateFrom" id="dateFrom" type="date" required>
+            <input name="dateFrom" id="dateFrom" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" maxlength="10" autocomplete="off" required>
           </div>
           <div class="field">
             <label>Workshop Duration: To</label>
-            <input name="dateTo" id="dateTo" type="date" required>
+            <input name="dateTo" id="dateTo" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" maxlength="10" autocomplete="off" required>
           </div>
         </div>
 
@@ -452,23 +452,56 @@
 
   calculateMaterialCosts();
 
-  const today = new Date();
-  document.getElementById("dateFrom").valueAsDate = today;
-  document.getElementById("dateTo").valueAsDate = today;
+  // Date fields use an explicit DD/MM/YYYY format on every browser.
+  const dateFromInput = document.getElementById("dateFrom");
+  const dateToInput = document.getElementById("dateTo");
 
-  document.getElementById("dateFrom").addEventListener("change", function(){
-    document.getElementById("dateTo").min = this.value;
-    if(document.getElementById("dateTo").value && document.getElementById("dateTo").value < this.value){
-      document.getElementById("dateTo").value = this.value;
-    }
+  function parseDayFirstDate(value){
+    const match = /^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/.exec((value || "").trim());
+    if(!match) return null;
+    const day = Number(match[1]), month = Number(match[2]), year = Number(match[3]);
+    const date = new Date(year, month - 1, day);
+    if(date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+    return date;
+  }
+  function formatDayFirstDate(date){
+    const dd = String(date.getDate()).padStart(2,"0");
+    const mm = String(date.getMonth()+1).padStart(2,"0");
+    return dd + "/" + mm + "/" + date.getFullYear();
+  }
+  const today = new Date();
+  dateFromInput.value = formatDayFirstDate(today);
+  dateToInput.value = formatDayFirstDate(today);
+
+  [dateFromInput,dateToInput].forEach(input=>{
+    input.addEventListener("input",()=>{
+      // Keep the visual format clear while the user types.
+      input.setCustomValidity("");
+    });
+    input.addEventListener("blur",()=>{
+      const value = input.value.trim();
+      if(!value) return;
+      const parsed = parseDayFirstDate(value);
+      input.setCustomValidity(parsed ? "" : "Enter a valid date in DD/MM/YYYY format.");
+    });
   });
 
   form.addEventListener("submit", function(e){
-    const from = document.getElementById("dateFrom").value;
-    const to = document.getElementById("dateTo").value;
-    if(from && to && to < from){
+    const fromText = dateFromInput.value.trim();
+    const toText = dateToInput.value.trim();
+    const from = parseDayFirstDate(fromText);
+    const to = parseDayFirstDate(toText);
+
+    if(!from || !to){
+      e.preventDefault();
+      alert("Please enter both workshop dates in DD/MM/YYYY format (for example, 14/12/2026).");
+      (!from ? dateFromInput : dateToInput).focus();
+      return;
+    }
+    if(to.getTime() < from.getTime()){
       e.preventDefault();
       alert("Workshop Duration: To date cannot be earlier than the From date.");
+      dateToInput.focus();
     }
   });
 </script>
