@@ -428,9 +428,20 @@
       return;
     }
 
+    // Recalculate immediately before submission so the hidden field always
+    // carries the exact participant count from the selected worksheet.
+    calculateMaterialCosts();
+    const submittedParticipantCount = Number(document.getElementById("participantCount").value || 0);
+    if(!participantSheetSelect.value || submittedParticipantCount <= 0){
+      e.preventDefault();
+      alert("Please select a participant worksheet with a valid participant list before submitting.");
+      participantSheetSelect.focus();
+      return;
+    }
+
     sigData.value=canvas.toDataURL("image/png");
     form.action=APPS_SCRIPT_URL;
-    status.textContent="Submitting… PDF will be generated automatically.";
+    status.textContent="Submitting "+submittedParticipantCount+" participants… PDF will be generated automatically.";
     frame.style.display="block";
   });
 
