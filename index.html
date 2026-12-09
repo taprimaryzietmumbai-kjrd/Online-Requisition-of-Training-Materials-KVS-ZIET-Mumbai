@@ -128,16 +128,24 @@
               <th>Training Material</th>
               <th>No. Required</th>
               <th>No. Issued</th>
+              <th>Unit Cost (₹)</th>
+              <th>Issued Cost (₹)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>1. Ball Point Pens</td><td><input name="pensRequired" type="number" min="0" step="1" value="0"></td><td><input name="pensIssued" type="number" min="0" step="1" value="0"></td></tr>
-            <tr><td>2. Writing Note Pads</td><td><input name="padsRequired" type="number" min="0" step="1" value="0"></td><td><input name="padsIssued" type="number" min="0" step="1" value="0"></td></tr>
-            <tr><td>3. Water Bottles</td><td><input name="bottlesRequired" type="number" min="0" step="1" value="0"></td><td><input name="bottlesIssued" type="number" min="0" step="1" value="0"></td></tr>
-            <tr><td>4. Jute Folders</td><td><input name="juteRequired" type="number" min="0" step="1" value="0"></td><td><input name="juteIssued" type="number" min="0" step="1" value="0"></td></tr>
-            <tr><td>5. Nameplate Stands</td><td><input name="nameplateRequired" type="number" min="0" step="1" value="0"></td><td><input name="nameplateIssued" type="number" min="0" step="1" value="0"></td></tr>
+            <tr><td>1. Ball Point Pens</td><td><input name="pensRequired" type="number" min="0" step="1" value="0"></td><td><input name="pensIssued" class="issuedQty" type="number" min="0" step="1" value="0"></td><td><input name="pensUnitCost" class="unitCost" type="number" min="0" step="0.01" value="0" aria-label="Ball point pen unit cost"></td><td><output class="rowCost" id="pensCost">₹0.00</output></td></tr>
+            <tr><td>2. Writing Note Pads</td><td><input name="padsRequired" type="number" min="0" step="1" value="0"></td><td><input name="padsIssued" class="issuedQty" type="number" min="0" step="1" value="0"></td><td><input name="padsUnitCost" class="unitCost" type="number" min="0" step="0.01" value="0" aria-label="Writing note pad unit cost"></td><td><output class="rowCost" id="padsCost">₹0.00</output></td></tr>
+            <tr><td>3. Water Bottles</td><td><input name="bottlesRequired" type="number" min="0" step="1" value="0"></td><td><input name="bottlesIssued" class="issuedQty" type="number" min="0" step="1" value="0"></td><td><input name="bottlesUnitCost" class="unitCost" type="number" min="0" step="0.01" value="0" aria-label="Water bottle unit cost"></td><td><output class="rowCost" id="bottlesCost">₹0.00</output></td></tr>
+            <tr><td>4. Jute Folders</td><td><input name="juteRequired" type="number" min="0" step="1" value="0"></td><td><input name="juteIssued" class="issuedQty" type="number" min="0" step="1" value="0"></td><td><input name="juteUnitCost" class="unitCost" type="number" min="0" step="0.01" value="0" aria-label="Jute folder unit cost"></td><td><output class="rowCost" id="juteCost">₹0.00</output></td></tr>
+            <tr><td>5. Nameplate Stands</td><td><input name="nameplateRequired" type="number" min="0" step="1" value="0"></td><td><input name="nameplateIssued" class="issuedQty" type="number" min="0" step="1" value="0"></td><td><input name="nameplateUnitCost" class="unitCost" type="number" min="0" step="0.01" value="0" aria-label="Nameplate stand unit cost"></td><td><output class="rowCost" id="nameplateCost">₹0.00</output></td></tr>
           </tbody>
         </table>
+        <div class="details" style="margin-top:16px">
+          <div class="field"><label>Total Cost of Materials Issued</label><output id="totalIssuedCost" style="font-size:21px;font-weight:700;color:#1565c0">₹0.00</output><input type="hidden" name="totalIssuedCost" id="totalIssuedCostValue" value="0"></div>
+          <div class="field"><label>Cost Per Participant</label><output id="perHeadCost" style="font-size:21px;font-weight:700;color:#00897b">₹0.00</output><input type="hidden" name="perHeadCost" id="perHeadCostValue" value="0"></div>
+          <div class="field"><label>Participants Counted for Per-Head Cost</label><output id="costParticipantCount">0</output></div>
+        </div>
+        <div class="note">Enter the actual purchase/unit cost for each material. Issued cost = quantity issued × unit cost. Per-head cost = total issued cost ÷ participants in the selected worksheet.</div>
 
         <div class="details">
           <div class="field">
@@ -271,9 +279,40 @@
   participantSheetSelect.addEventListener("change",()=>{
     const count=(participantSheets[participantSheetSelect.value]||[]).length;
     participantStatus.textContent=count ? "✓ "+count+" participant names loaded. Ready to print." : "Select a worksheet tab to load participant names.";
+    calculateMaterialCosts();
   });
   document.getElementById("printParticipantRegister").addEventListener("click",printParticipantIssueRegister);
   loadParticipantWorksheets();
+
+  // Calculate the actual cost of materials issued and the per-participant cost.
+  const money = value => "₹" + Number(value || 0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+  function calculateMaterialCosts(){
+    const rows = [
+      ["pensIssued","pensUnitCost","pensCost"],
+      ["padsIssued","padsUnitCost","padsCost"],
+      ["bottlesIssued","bottlesUnitCost","bottlesCost"],
+      ["juteIssued","juteUnitCost","juteCost"],
+      ["nameplateIssued","nameplateUnitCost","nameplateCost"]
+    ];
+    let total = 0;
+    rows.forEach(([qtyName,costName,outId])=>{
+      const qty = Number(form.elements[qtyName]?.value || 0);
+      const unit = Number(form.elements[costName]?.value || 0);
+      const lineTotal = qty * unit;
+      total += lineTotal;
+      document.getElementById(outId).textContent = money(lineTotal);
+    });
+    const participantCount = (participantSheets[participantSheetSelect.value] || []).length;
+    const perHead = participantCount ? total / participantCount : 0;
+    document.getElementById("totalIssuedCost").textContent = money(total);
+    document.getElementById("perHeadCost").textContent = participantCount ? money(perHead) : "Select participant worksheet";
+    document.getElementById("costParticipantCount").textContent = participantCount;
+    document.getElementById("totalIssuedCostValue").value = total.toFixed(2);
+    document.getElementById("perHeadCostValue").value = participantCount ? perHead.toFixed(2) : "0";
+  }
+  document.querySelectorAll("#materialsForm .issuedQty, #materialsForm .unitCost").forEach(input=>{
+    input.addEventListener("input",calculateMaterialCosts);
+  });
 
   const form = document.getElementById("materialsForm");
   const canvas = document.getElementById("signatureCanvas");
@@ -360,6 +399,8 @@
     // Keep the current signature and all entered values visible while printing.
     window.print();
   });
+
+  calculateMaterialCosts();
 
   const today = new Date();
   document.getElementById("dateFrom").valueAsDate = today;
