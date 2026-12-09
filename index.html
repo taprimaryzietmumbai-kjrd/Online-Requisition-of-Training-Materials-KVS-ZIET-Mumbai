@@ -284,6 +284,7 @@
   document.getElementById("printParticipantRegister").addEventListener("click",printParticipantIssueRegister);
   loadParticipantWorksheets();
 
+  const form = document.getElementById("materialsForm");
   // Calculate the actual cost of materials issued and the per-participant cost.
   const money = value => "₹" + Number(value || 0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
   function calculateMaterialCosts(){
@@ -314,7 +315,6 @@
     input.addEventListener("input",calculateMaterialCosts);
   });
 
-  const form = document.getElementById("materialsForm");
   const canvas = document.getElementById("signatureCanvas");
   const ctx = canvas.getContext("2d");
   const sigData = document.getElementById("signatureData");
